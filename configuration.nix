@@ -274,5 +274,10 @@ in
     nssmdns4 = true;
     publish = { enable = true; addresses = true; };
   };
+  # Compressed swap in RAM: safety net so a memory spike doesn't OOM-kill llama-server
+  zramSwap = {
+    enable = true;
+    memoryPercent = 25;
+  };
   systemd.services."serial-getty@ttyS1".enable = false;
 }
