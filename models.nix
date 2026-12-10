@@ -6,6 +6,13 @@
     flags = "-c 32768 --parallel 1 --cache-ram 1024 --flash-attn on --load-mode none --jinja -ngl 99 -t 4 -ctk q8_0 -ctv q8_0 --reasoning-budget 0 --temp 0.7 --top-p 0.8 --top-k 20";
   };
 
+  # Inkling 2 Mini Uncensored (AtomicChat), 26B MoE, needs llama.cpp >= b12600
+  inkling2miniUncensored = {
+    file  = "Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf";
+    url   = "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf";
+    flags = "-c 16384 --parallel 1 --cache-ram 0 -ub 256 --flash-attn on --load-mode none --jinja -ngl 99 -t 4 -ctk q8_0 -ctv q4_0";
+  };
+
   # Ornith-1.5-9B (MIT), reasoning model; sampling from its model card (general tasks)
   ornith9b = {
     file  = "Ornith-1.5-9B-Q4_K_M.gguf";
