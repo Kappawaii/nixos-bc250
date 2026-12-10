@@ -2,7 +2,15 @@
   description = "bc250: installed system + unattended USB installer";
 
   inputs = {
-    bc250-nixos.url = "github:n3oney/bc250-nixos";
+    bc250-nixos = {
+      url = "github:n3oney/bc250-nixos";
+      inputs.llama-cpp.follows = "llama-cpp";
+    };
+    # llama.cpp pinned here so it can be bumped without waiting for bc250-nixos
+    llama-cpp = {
+      url = "github:ggml-org/llama.cpp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Same nixpkgs the board was validated against (pinned kernel, Mesa 26)
     nixpkgs.follows = "bc250-nixos/nixpkgs";
     disko = {
