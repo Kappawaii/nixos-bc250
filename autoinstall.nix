@@ -1,5 +1,5 @@
 # Unattended installer. WARNING: wipes the disk set in disko.nix as soon as it boots.
-{ config, pkgs, lib, target, ... }:
+{ config, pkgs, lib, target, configSrc, ... }:
 let
   toplevel = target.config.system.build.toplevel;
   diskoScript = target.config.system.build.diskoScript;
@@ -48,6 +48,10 @@ in
       ${diskoScript}
       # The full system closure is already on the USB stick, so this works offline
       nixos-install --root /mnt --system ${toplevel} --no-root-passwd --no-channel-copy
+      # Copy this config (incl. private.nix) to /etc/nixos so the board can rebuild itself
+      mkdir -p /mnt/etc/nixos
+      cp -r ${configSrc}/. /mnt/etc/nixos/
+      chmod -R u+w /mnt/etc/nixos
       sync
       # Power off rather than reboot, so the board can't boot the stick again and reinstall
       poweroff

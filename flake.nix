@@ -88,7 +88,11 @@
       # USB stick: boots, wipes the NVMe, installs the system above, powers off
       nixosConfigurations.autoinstaller = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { target = self.nixosConfigurations.bc250; };
+        specialArgs = {
+          target = self.nixosConfigurations.bc250;
+          # This folder (incl. private.nix), copied to /etc/nixos by the installer
+          configSrc = builtins.path { path = ./.; name = "bc250-config"; filter = p: t: !(builtins.elem (baseNameOf p) [ "result" "iso-out" ".git" ]); };
+        };
         modules = [
           "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
           ./autoinstall.nix
