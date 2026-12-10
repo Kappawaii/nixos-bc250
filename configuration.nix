@@ -260,8 +260,8 @@ in
 
   system.stateVersion = "26.11"; # set once at install, never change
   environment.shellAliases = {
-    rebuild   = "sudo nixos-rebuild switch --flake path:/etc/nixos#bc250";
-    rollback  = "sudo nixos-rebuild switch --rollback";
+    rebuild   = "sudo systemctl stop llama-server; sudo nixos-rebuild switch --flake path:/etc/nixos#bc250";
+    rollback  = "sudo systemctl stop llama-server; sudo nixos-rebuild switch --rollback";
     nixconf   = "sudo nano /etc/nixos/configuration.nix";
     flakeconf = "sudo nano /etc/nixos/flake.nix";
     privconf  = "sudo nano /etc/nixos/private.nix";

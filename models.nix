@@ -10,7 +10,7 @@
   inkling2miniUncensored = {
     file  = "Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf";
     url   = "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/main/Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf";
-    flags = "-c 16384 --parallel 1 --cache-ram 0 -ub 256 --flash-attn on --load-mode none --jinja -ngl 99 -t 4 -ctk q8_0 -ctv q4_0";
+    flags = "-c 16384 --parallel 1 --cache-ram 0 -ub 512 --flash-attn on --load-mode none --jinja -ngl 99 -t 4 -ctk q8_0 -ctv q4_0";
   };
 
   # Ornith-1.5-9B (MIT), reasoning model; sampling from its model card (general tasks)
